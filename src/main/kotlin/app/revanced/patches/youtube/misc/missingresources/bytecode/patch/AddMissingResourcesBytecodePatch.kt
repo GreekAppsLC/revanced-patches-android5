@@ -47,10 +47,10 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
                         0x489 -> :creation_tab       # 1161 CREATION_TAB_LARGE_CAIRO -> 734 CREATION_TAB_LARGE
                         0x48a -> :settings           # 1162 SETTINGS_CAIRO -> 44 SETTINGS
                         0x4a1 -> :notifications      # 1185 NOTIFICATIONS_CAIRO -> 264 NOTIFICATIONS
-                        0x49b -> :tab_home           # 1179 TAB_HOME_CAIRO -> 65 TAB_HOME
-                        0x49c -> :tab_explore        # 1180 TAB_SHORTS_CAIRO -> 292 TAB_EXPLORE (Compass)
-                        0x49d -> :tab_subscriptions  # 1181 TAB_SUBSCRIPTIONS_CAIRO -> 66 TAB_SUBSCRIPTIONS
-                        0x49e -> :tab_library        # 1182 TAB_LIBRARY/YOU_CAIRO -> 68 TAB_LIBRARY
+                        0x49b -> :tab_home           # 1154 TAB_HOME_CAIRO -> 65 TAB_HOME
+                        0x49c -> :tab_explore        # 1157 TAB_SHORTS_CAIRO -> 292 TAB_EXPLORE (Compass)
+                        0x49d -> :tab_subscriptions  # 1155 TAB_SUBSCRIPTIONS_CAIRO -> 66 TAB_SUBSCRIPTIONS
+                        0x49e -> :tab_library        # 69 TAB_YOU -> 68 TAB_LIBRARY
                     .end sparse-switch
 
                     :tab_activity
