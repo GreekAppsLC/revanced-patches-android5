@@ -1,6 +1,6 @@
 package app.revanced.patches.youtube.misc.missingresources.bytecode.patch
 
-Import app.revanced.patcher.annotation.DependsOn
+Import app.revanced.patcher.annotations.DependsOn
 import app.revanced.patcher.annotation.Name
 import app.revanced.patcher.data.BytecodeContext
 import app.revanced.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -21,6 +21,7 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
     listOf(
         NavigationBarGetDrawableFingerprint,
         IconTypeForNumberFingerprint
+        PivotBarTabDrawableFingerprint
     )
 ) {
     override fun execute(context: BytecodeContext) {
