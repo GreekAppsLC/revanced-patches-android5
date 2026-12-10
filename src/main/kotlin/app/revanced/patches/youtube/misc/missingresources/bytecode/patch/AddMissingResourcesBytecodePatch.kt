@@ -10,6 +10,7 @@ import app.revanced.patcher.util.smali.ExternalLabel
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.IconTypeForNumberFingerprint
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.NavigationBarGetDrawableFingerprint
 Import app.revanced.patches.youtube.misc.missingresources.fingerprints.PivotBarTabDrawableFingerprint
+
 import app.revanced.shared.annotation.YouTubeCompatibility
 import app.revanced.shared.extensions.exception
 import app.revanced.shared.patches.mapping.ResourceMappingPatch
@@ -114,7 +115,7 @@ PivotBarTabDrawableFingerprint.result?.mutableMethod?.apply {
             move-result-object v3
             invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
         """,
-        ExternalLabel("skip_library_icon", getInstruction(0))
+        ExternalLabel("skip_library_icon", implementation!!.getInstruction(0))
     )
         } ?: throw PivotBarTabDrawableFingerprint.exception
     }
