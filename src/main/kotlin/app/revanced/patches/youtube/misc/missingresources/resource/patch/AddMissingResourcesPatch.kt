@@ -36,6 +36,10 @@ class AddMissingResourcesPatch : ResourcePatch {
         }
 
         val drawableAliases = mapOf(
+            "yt_fill_home_cairo_black_24" to "@drawable/yt_fill_home_black_24",
+            "yt_outline_home_cairo_black_24" to "@drawable/yt_outline_home_black_24",
+            "yt_fill_subscriptions_cairo_black_24" to "@drawable/yt_fill_subscriptions_black_24",
+            "yt_outline_subscriptions_cairo_black_24" to "@drawable/yt_outline_subscriptions_black_24",
             "ic_right_like_off_shadowed" to "@drawable/ic_right_like_off_32c",
             "ic_right_like_on_shadowed" to "@drawable/ic_right_like_on_32c",
             "ic_right_dislike_off_shadowed" to "@drawable/ic_right_dislike_off_32c",

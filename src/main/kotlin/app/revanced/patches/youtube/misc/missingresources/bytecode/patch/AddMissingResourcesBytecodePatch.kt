@@ -1,5 +1,6 @@
 package app.revanced.patches.youtube.misc.missingresources.bytecode.patch
 
+Import app.revanced.patcher.annotation.DependsOn
 import app.revanced.patcher.annotation.Name
 import app.revanced.patcher.data.BytecodeContext
 import app.revanced.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -8,10 +9,13 @@ import app.revanced.patcher.patch.BytecodePatch
 import app.revanced.patcher.util.smali.ExternalLabel
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.IconTypeForNumberFingerprint
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.NavigationBarGetDrawableFingerprint
+Import app.revanced.patches.youtube.misc.missingresources.fingerprints.PivotBarTabDrawableFingerprint
 import app.revanced.shared.annotation.YouTubeCompatibility
 import app.revanced.shared.extensions.exception
+import app.revanced.shared.patches.mapping.ResourceMappingPatch
 
 @Name("add-missing-resources-bytecode-patch")
+@DependsOn([ResourceMappingPatch::class])
 @YouTubeCompatibility
 class AddMissingResourcesBytecodePatch : BytecodePatch(
     listOf(
@@ -42,9 +46,6 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
 
                     :cairo_switch
                     .sparse-switch
-                        0x45 -> :tab_library        # 69 TAB_YOU -> 68 TAB_LIBRARY
-                        0x482 -> :tab_home           # 1154 TAB_HOME_CAIRO -> 65 TAB_HOME
-                        0x483 -> :tab_subscriptions  # 1155 TAB_SUBSCRIPTIONS_CAIRO -> 66 TAB_SUBSCRIPTIONS
                         0x484 -> :tab_activity       # 1156 TAB_ACTIVITY_CAIRO -> 355 TAB_ACTIVITY (Bell)
                         0x485 -> :tab_explore        # 1157 TAB_SHORTS_CAIRO -> 292 TAB_EXPLORE (Compass)
                         0x488 -> :search             # 1160 SEARCH_CAIRO -> 60 SEARCH
@@ -73,24 +74,47 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
                     const/16 p0, 0x108
                     goto :original
 
-                    :tab_home
-                    const/16 p0, 0x41
-                    goto :original
-
                     :tab_explore
                     const/16 p0, 0x124
-                    goto :original
-
-                    :tab_subscriptions
-                    const/16 p0, 0x42
-                    goto :original
-
-                    :tab_library
-                    const/16 p0, 0x44
                     goto :original
                 """,
                 ExternalLabel("original", getInstruction(0))
             )
         } ?: throw IconTypeForNumberFingerprint.exception
+        
+val outlineLibraryId = ResourceMappingPatch.resourceMappings.single {
+    it.type == "drawable" && it.name == "yt_outline_library_black_24"
+}.id
+val fillLibraryId = ResourceMappingPatch.resourceMappings.single {
+    it.type == "drawable" && it.name == "yt_fill_library_black_24"
+}.id
+
+PivotBarTabDrawableFingerprint.result?.mutableMethod?.apply {
+    addInstructionsWithLabels(
+        0,
+        """
+            if-nez p1, :skip_library_icon
+            invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+            move-result-object v0
+            new-instance p1, Landroid/graphics/drawable/StateListDrawable;
+            invoke-direct {p1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+            const/4 v1, 0x1
+            new-array v1, v1, [I
+            const/4 v2, 0x0
+            const v3, 0x10100a1
+            aput v3, v1, v2
+            const v3, $fillLibraryId
+            invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+            move-result-object v3
+            invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+            new-array v1, v2, [I
+            const v3, $outlineLibraryId
+            invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+            move-result-object v3
+            invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+        """,
+        ExternalLabel("skip_library_icon", getInstruction(0))
+    )
+        } ?: throw PivotBarTabDrawableFingerprint.exception
     }
 }
