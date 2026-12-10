@@ -9,7 +9,7 @@ import app.revanced.patcher.patch.annotations.DependsOn
 import app.revanced.patcher.util.smali.ExternalLabel
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.IconTypeForNumberFingerprint
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.NavigationBarGetDrawableFingerprint
-Import app.revanced.patches.youtube.misc.missingresources.fingerprints.PivotBarTabDrawableFingerprint
+import app.revanced.patches.youtube.misc.missingresources.fingerprints.PivotBarTabDrawableFingerprint
 import app.revanced.shared.annotation.YouTubeCompatibility
 import app.revanced.shared.extensions.exception
 import app.revanced.shared.patches.mapping.ResourceMappingPatch
