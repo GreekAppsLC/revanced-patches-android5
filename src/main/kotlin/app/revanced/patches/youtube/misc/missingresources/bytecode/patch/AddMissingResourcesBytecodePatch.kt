@@ -47,6 +47,8 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
 
                     :cairo_switch
                     .sparse-switch
+                        0x482 -> :tab_home           # 1154 TAB_HOME_CAIRO -> 406 PIVOT_HOME (Vector)
+                        0x483 -> :tab_subscriptions  # 1155 TAB_SUBSCRIPTIONS_CAIRO -> 408 PIVOT_SUBSCRIPTIONS (Vector)
                         0x484 -> :tab_activity       # 1156 TAB_ACTIVITY_CAIRO -> 355 TAB_ACTIVITY (Bell)
                         0x485 -> :tab_explore        # 1157 TAB_SHORTS_CAIRO -> 292 TAB_EXPLORE (Compass)
                         0x488 -> :search             # 1160 SEARCH_CAIRO -> 60 SEARCH
@@ -54,6 +56,14 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
                         0x48a -> :settings           # 1162 SETTINGS_CAIRO -> 44 SETTINGS
                         0x4a1 -> :notifications      # 1185 NOTIFICATIONS_CAIRO -> 264 NOTIFICATIONS
                     .end sparse-switch
+
+                    :tab_home
+                    const/16 p0, 0x196
+                    goto :original
+
+                    :tab_subscriptions
+                    const/16 p0, 0x198
+                    goto :original
 
                     :tab_activity
                     const/16 p0, 0x163
@@ -83,39 +93,44 @@ class AddMissingResourcesBytecodePatch : BytecodePatch(
             )
         } ?: throw IconTypeForNumberFingerprint.exception
         
-val outlineLibraryId = ResourceMappingPatch.resourceMappings.single {
-    it.type == "drawable" && it.name == "yt_outline_library_black_24"
-}.id
-val fillLibraryId = ResourceMappingPatch.resourceMappings.single {
-    it.type == "drawable" && it.name == "yt_fill_library_black_24"
-}.id
+        val outlineLibraryId = ResourceMappingPatch.resourceMappings.single {
+            it.type == "drawable" && it.name == "yt_outline_library_black_24"
+        }.id
+        val fillLibraryId = ResourceMappingPatch.resourceMappings.single {
+            it.type == "drawable" && it.name == "yt_fill_library_black_24"
+        }.id
 
-PivotBarTabDrawableFingerprint.result?.mutableMethod?.apply {
-    addInstructionsWithLabels(
-        0,
-        """
-            if-nez p1, :skip_library_icon
-            invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-            move-result-object v0
-            new-instance p1, Landroid/graphics/drawable/StateListDrawable;
-            invoke-direct {p1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
-            const/4 v1, 0x1
-            new-array v1, v1, [I
-            const/4 v2, 0x0
-            const v3, 0x10100a1
-            aput v3, v1, v2
-            const v3, $fillLibraryId
-            invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-            move-result-object v3
-            invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-            new-array v1, v2, [I
-            const v3, $outlineLibraryId
-            invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-            move-result-object v3
-            invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
-        """,
-        ExternalLabel("skip_library_icon", getInstruction(0))
-    )
+        PivotBarTabDrawableFingerprint.result?.mutableMethod?.apply {
+            addInstructionsWithLabels(
+                0,
+                """
+                    if-eqz p1, :set_library_icon
+                    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
+                    move-result v0
+                    const/4 v1, 0x2
+                    if-gt v0, v1, :skip_library_icon
+                    :set_library_icon
+                    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+                    move-result-object v0
+                    new-instance p1, Landroid/graphics/drawable/StateListDrawable;
+                    invoke-direct {p1}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
+                    const/4 v1, 0x1
+                    new-array v1, v1, [I
+                    const/4 v2, 0x0
+                    const v3, 0x10100a1
+                    aput v3, v1, v2
+                    const v3, $fillLibraryId
+                    invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+                    move-result-object v3
+                    invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+                    new-array v1, v2, [I
+                    const v3, $outlineLibraryId
+                    invoke-virtual {v0, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+                    move-result-object v3
+                    invoke-virtual {p1, v1, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
+                """,
+                ExternalLabel("skip_library_icon", getInstruction(0))
+            )
         } ?: throw PivotBarTabDrawableFingerprint.exception
     }
 }
