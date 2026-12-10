@@ -1,11 +1,11 @@
 package app.revanced.patches.youtube.misc.missingresources.bytecode.patch
 
-Import app.revanced.patcher.annotations.DependsOn
 import app.revanced.patcher.annotation.Name
 import app.revanced.patcher.data.BytecodeContext
 import app.revanced.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.revanced.patcher.extensions.InstructionExtensions.getInstruction
 import app.revanced.patcher.patch.BytecodePatch
+import app.revanced.patcher.patch.annotations.DependsOn
 import app.revanced.patcher.util.smali.ExternalLabel
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.IconTypeForNumberFingerprint
 import app.revanced.patches.youtube.misc.missingresources.fingerprints.NavigationBarGetDrawableFingerprint
@@ -20,7 +20,7 @@ import app.revanced.shared.patches.mapping.ResourceMappingPatch
 class AddMissingResourcesBytecodePatch : BytecodePatch(
     listOf(
         NavigationBarGetDrawableFingerprint,
-        IconTypeForNumberFingerprint
+        IconTypeForNumberFingerprint,
         PivotBarTabDrawableFingerprint
     )
 ) {
